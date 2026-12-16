@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bona Maruli Panjaitan - Portfolio</title>
-<meta name="description" content="Portfolio of Bona Maruli Panjaitan, a Computer Technology student working in AI engineering, software engineering, and fullstack development.">
+<meta name="description" content="Portfolio of Bona Maruli Panjaitan, a Computer Technology student working in AI engineering, software engineering, fullstack development, and DevOps.">
 <meta property="og:title" content="Bona Maruli Panjaitan - Portfolio">
-<meta property="og:description" content="AI engineering, software engineering, and fullstack development projects.">
+<meta property="og:description" content="AI engineering, software engineering, fullstack development, and DevOps projects.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://portfolio-bona.vercel.app/">
 <meta property="og:image" content="https://portfolio-bona.vercel.app/images/Portfolio/TobaGuide.png">
@@ -211,13 +211,14 @@ main{padding-top:calc(env(safe-area-inset-top,0px) + var(--nav-h) + 40px);paddin
 
 /* ---------- What I Do (3 role) ---------- */
 .focus-title{margin-top:64px}
-.focus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.focus-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:26px 24px;text-align:left;cursor:pointer}
+.focus{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.focus-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:26px 24px;text-align:left}
 .focus-ic{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;font-size:1.4rem;color:#06173a;background:linear-gradient(135deg,var(--accent-2),var(--accent))}
 .focus-card h3{margin:4px 0 0;font-size:1.12rem;font-weight:700;line-height:1.3}
 .focus-card p{margin:0;color:#d4e3f8;font-size:.89rem}
 .focus-card .go{margin-top:auto;padding-top:6px;font-size:.82rem;font-weight:600;color:var(--accent-2);display:inline-flex;align-items:center;gap:7px}
-@media (max-width:860px){.focus{grid-template-columns:1fr}}
+@media (max-width:1060px){.focus{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.focus{grid-template-columns:1fr}}
 .proj.hide,.cert.hide{display:none}
 .cover{width:100%;height:100%;display:grid;place-items:center;font-size:3.4rem;color:var(--accent-2);
   background:radial-gradient(closest-side,rgb(67 191 255 / .22),transparent),linear-gradient(150deg,var(--surface-2),var(--bg-2))}
@@ -525,7 +526,7 @@ const CONFIG = {
     shortName: "Bona",                       // tampil besar di hero: "I'm Bona!"
     initials:  "BP",
     headline:  "Computer Technology Student at Institut Teknologi Del",
-    roles: ["AI Engineer", "Software Engineer", "Fullstack Developer"],   // teks yang diketik bergantian
+    roles: ["AI Engineer", "Software Engineer", "Fullstack Developer", "DevOps Engineer"],   // teks yang diketik bergantian
     photo: "images/Profile/foto_Bona.jpg",
     availability: "Open to Internships",
     location: "Balige, North Sumatra, Indonesia",
@@ -533,14 +534,14 @@ const CONFIG = {
     github: "https://github.com/Bonamaruli", // wajib diawali https://
     cvLink: "",                              // link CV (PDF / Google Drive). Jika diisi, tombol "Download CV" muncul otomatis
     about: [
-      "I am a Diploma student in Computer Technology at Institut Teknologi Del, working across AI engineering, software engineering, and fullstack development.",
+      "I am a Diploma student in Computer Technology at Institut Teknologi Del, working across AI engineering, software engineering, fullstack development, and DevOps.",
       "I built the backend of a RAG-based tourism chatbot for Lake Toba, and I am part of the team behind CyberGuard AI, a cybersecurity education platform with URL verification and AI voice detection.",
       "I am a responsible team player who learns quickly, and I am looking for an internship where I can contribute to real projects."
     ]
   },
 
-  // ---------------- 3 BIDANG / ROLE (kartu "What I Do" di About + filter di Portfolio) ----------------
-  // id dipakai di bagian portfolio:  roles: ["ai", "software", "fullstack"]
+  // ---------------- BIDANG / ROLE (kartu "What I Do" di halaman About) ----------------
+  // Tambah bidang: salin satu blok { ... } lalu ganti isinya
   focus: [
     {
       id: "ai",
@@ -553,8 +554,8 @@ const CONFIG = {
       id: "software",
       title: "Software Engineering",
       icon: "fa-solid fa-microchip",
-      description: "Writing systems-level programs and automating Linux servers so that setups can be repeated reliably.",
-      skills: ["C", "Linux", "Git", "Ansible"]
+      description: "Writing systems-level programs in C and building well-structured software that runs reliably.",
+      skills: ["C", "Git", "IPC", "Makefile"]
     },
     {
       id: "fullstack",
@@ -562,6 +563,13 @@ const CONFIG = {
       icon: "fa-solid fa-layer-group",
       description: "Developing web applications end to end: interface, API, authentication, and database.",
       skills: ["Next.js", "TypeScript", "FastAPI", "Supabase"]
+    },
+    {
+      id: "devops",
+      title: "DevOps",
+      icon: "fa-solid fa-infinity",
+      description: "Automating Linux servers with Ansible and learning containers, so that systems can be set up and run reliably.",
+      skills: ["Linux", "Docker", "Ansible", "BIND9"]
     }
   ],
 
@@ -647,7 +655,7 @@ const CONFIG = {
       ]
     },
     {
-      role: "Team Member, Final Project (Tugas Akhir)",
+      role: "Team Member, Final Project ",
       company: "Institut Teknologi Del",
       period: "2026 – Present",
       description: "CyberGuard AI is our team's final project: a cybersecurity education platform built with Next.js that teaches users about online threats and helps them check suspicious links and voices.",
@@ -656,7 +664,7 @@ const CONFIG = {
         "Created AI-generated (voice-cloned) versions of recorded speech with several cloning engines, to build the dataset for the AI voice detection model.",
         "Tested all website features and measured the chatbot's response speed for the final report."
       ],
-      logo: "",                              // logo (bulat di kiri). Kosong = ikon tas kerja
+      logo: "images/Experience/TugasAkhir/logo-CyberGuard-AI.png",                              // logo (bulat di kiri). Kosong = ikon tas kerja
       gallery: [                             // foto di folder images/Experience/TugasAkhir/
         "images/Experience/TugasAkhir/home.png",
         "images/Experience/TugasAkhir/materi-pembelajaran.png",
@@ -670,12 +678,10 @@ const CONFIG = {
   ],
 
   // ---------------- PORTFOLIO / PROYEK ----------------
-  // roles : id dari bagian "focus" di atas, untuk filter
   // icon  : sampul otomatis jika image masih kosong
   portfolio: [
     {
       title: "TobaGuide",
-      roles: ["ai", "fullstack"],
       icon: "fa-solid fa-map-location-dot",
       description: "An AI travel assistant for Lake Toba. It answers visitors' questions and plans multi-day itineraries from 2,800+ chunks of official data using RAG.",
       tags: ["Python", "FastAPI", "RAG", "Supabase", "Gemini", "Next.js"],
@@ -693,7 +699,6 @@ const CONFIG = {
     },
     {
       title: "CyberGuard AI",
-      roles: ["fullstack", "ai"],
       icon: "fa-solid fa-shield-halved",
       description: "A cybersecurity education platform built as a team final project, with themed learning pages, rule-based URL verification, and AI voice detection.",
       tags: ["Next.js", "React", "TypeScript", "Python"],
@@ -706,27 +711,11 @@ const CONFIG = {
       ],
       demo: "", code: ""
     },
-    {
-      title: "Multi-Process Tic-Tac-Toe",
-      roles: ["software"],
-      icon: "fa-solid fa-terminal",
-      description: "A terminal game in C where separate processes play together, using semaphores for turns, shared memory for the board, and message queues for notifications.",
-      tags: ["C", "Linux", "IPC", "Makefile"],
-      image: "", gallery: [], demo: "", code: ""
-    },
-    {
-      title: "Automated DNS Infrastructure",
-      roles: ["software"],
-      icon: "fa-solid fa-network-wired",
-      description: "A team networking project on Rocky Linux virtual machines. I administered the BIND9 DNS server and automated its configuration with Ansible playbooks.",
-      tags: ["Ansible", "BIND9", "Rocky Linux", "VMware"],
-      image: "", gallery: [], demo: "", code: ""
-    }
   ],
 
   // ---------------- ACHIEVEMENTS / SERTIFIKAT ----------------
   // CARA MENAMBAH: salin satu blok { ... }, tempel di bawahnya, lalu ganti isinya.
-  // category : nama kelompok untuk tombol filter. Kategori baru (misal "Web") otomatis membuat tombol baru
+  // category : nama kelompok (hanya catatan, tidak ditampilkan)
   // image    : gambar sertifikat (.png / .jpg). File PDF tidak bisa dipakai di sini
   // link     : PDF atau link verifikasi. Boleh kosong, tombolnya akan membuka gambar
   // date     : boleh kosong
@@ -893,11 +882,6 @@ const CONFIG = {
             <button class="btn" type="button" data-go="contact">${ic("fa-solid fa-paper-plane")} Contact Me</button>
             ${P.cvLink ? `<a class="btn" href="${esc(P.cvLink)}"${ext(P.cvLink)}>${ic("fa-solid fa-download")} Download CV</a>` : ""}
           </div>
-          <div class="stats"${A()}>
-            <div><b data-count="${C.portfolio.length}">${C.portfolio.length}</b><span>${plural(C.portfolio.length, "Project")}</span></div>
-            <div><b data-count="${C.focus.length}">${C.focus.length}</b><span>${plural(C.focus.length, "Focus Area")}</span></div>
-            <div><b data-count="${C.achievements.length}">${C.achievements.length}</b><span>${plural(C.achievements.length, "Certificate")}</span></div>
-          </div>
         </div>
         <div class="photo-frame"${A("zoom")}>
           <div class="inner">${P.photo ? `<img src="${esc(P.photo)}" alt="${esc(P.fullName)}">` : `<div class="ph">${ic("fa-solid fa-user")}Foto Anda</div>`}</div>
@@ -930,13 +914,12 @@ const CONFIG = {
 
       <div class="focus-title">${title("What I Do")}</div>
       <div class="focus">${C.focus.map(f => `
-        <button type="button" class="card glow focus-card" data-focus="${esc(f.id)}"${A()}>
+        <div class="card glow focus-card"${A()}>
           <span class="focus-ic">${ic(f.icon)}</span>
           <h3>${esc(f.title)}</h3>
           <p>${esc(f.description)}</p>
           <span class="tags">${f.skills.map(s => `<span class="tag">${esc(s)}</span>`).join("")}</span>
-          <span class="go">View projects ${ic("fa-solid fa-arrow-right")}</span>
-        </button>`).join("")}</div>`;
+        </div>`).join("")}</div>`;
     },
 
     education(){
@@ -1013,15 +996,13 @@ const CONFIG = {
 
     portfolio(){
       anim = 0;
-      return title(label("portfolio")) +
-        `<div class="chips"${A()} role="group" aria-label="Filter projects">${[{ id: "all", title: "All" }, ...C.focus].map((f, i) => `<button type="button" class="chip${i ? "" : " on"}" data-role-filter="${esc(f.id)}">${esc(f.title)}</button>`).join("")}</div>` +
-        `<div class="projects">${C.portfolio.map((p, k) => {
+      return title(label("portfolio")) + `<div class="projects">${C.portfolio.map((p, k) => {
         const shown = p.tags.slice(0, 4), rest = p.tags.length - shown.length;
         const photos = [p.image, ...(p.gallery || [])].filter(Boolean);
         galleries["proj" + k] = { photos, title: p.title, sub: "Portfolio" };
         const multi = photos.length > 1;
         return `
-        <article class="card glow proj" data-roles="${esc((p.roles || []).join(" "))}"${A("zoom")}>
+        <article class="card glow proj"${A("zoom")}>
           <div class="thumb" data-key="proj${k}" data-idx="0" data-n="${photos.length}">
             ${multi ? `<div class="ptrack">${photos.map((src, i) => `<div class="pslide">${img(src, p.title + " " + (i + 1))}</div>`).join("")}</div>` : photos.length ? img(photos[0], p.title) : cover(p)}
             <div class="over"><button class="btn primary sm" type="button" data-proj="${k}">${ic("fa-solid fa-eye")} View Details</button></div>
@@ -1047,9 +1028,7 @@ const CONFIG = {
 
     achievements(){
       anim = 0;
-      const cats = ["All", ...new Set(C.achievements.map(c => c.category).filter(Boolean))];
       return title("Achievements & Certificates") +
-        (cats.length > 2 ? `<div class="chips"${A()} role="group" aria-label="Filter certificates">${cats.map((c, i) => `<button type="button" class="chip${i ? "" : " on"}" data-cert-filter="${esc(c)}">${esc(c)} (${i ? C.achievements.filter(x => x.category === c).length : C.achievements.length})</button>`).join("")}</div>` : "") +
         `<div class="certs">${C.achievements.map((c, k) => `
         <button type="button" class="card glow cert" data-cat="${esc(c.category)}" data-cert="${k}"${A("up")}>
           <div class="thumb">${img(c.image, c.title)}<span class="ribbon">${ic("fa-solid fa-award")}</span></div>
@@ -1165,24 +1144,10 @@ const CONFIG = {
     sw = null;
   });
 
-  /* ---------- Portfolio filter per role ---------- */
-  function filterProjects(v){
-    $$("[data-role-filter]").forEach(c => { const on = c.dataset.roleFilter === v; c.classList.toggle("on", on); c.setAttribute("aria-pressed", on); });
-    $$(".proj").forEach(p => p.classList.toggle("hide", v !== "all" && !p.dataset.roles.split(" ").includes(v)));
-  }
-
   /* ---------- Global click handling ---------- */
   document.addEventListener("click", e => {
     const go = e.target.closest("[data-go]"); if (go) { show(go.dataset.go); return; }
     if (e.target.closest("#brand")) { show(C.menu[0].id); return; }
-    const fc = e.target.closest("[data-focus]"); if (fc) { filterProjects(fc.dataset.focus); show("portfolio"); return; }
-    const rf = e.target.closest("[data-role-filter]"); if (rf) { filterProjects(rf.dataset.roleFilter); return; }
-    const cf = e.target.closest("[data-cert-filter]");
-    if (cf) {
-      $$("[data-cert-filter]").forEach(c => c.classList.toggle("on", c === cf));
-      $$(".cert").forEach(c => c.classList.toggle("hide", cf.dataset.certFilter !== "All" && c.dataset.cat !== cf.dataset.certFilter));
-      return;
-    }
     const f = e.target.closest("[data-skill-filter]");
     if (f) {
       $$("[data-skill-filter]").forEach(c => c.classList.toggle("on", c === f));
