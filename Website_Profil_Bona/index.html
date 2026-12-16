@@ -505,7 +505,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding-block:24px 3
        1. Masukkan foto ke folder yang sesuai:
             images/Profile/      foto profil
             images/Education/    foto pendidikan
-            images/Experience/   foto & logo pengalaman
+            images/Experience/<nama-pengalaman>/   foto & logo, satu folder per pengalaman
             images/Portfolio/    gambar proyek
             images/AI/           sertifikat AI
             images/DEVOPS/       sertifikat DevOps
@@ -635,15 +635,36 @@ const CONFIG = {
         "Added JWT login, user and admin roles, and request limits to protect the AI quota.",
         "In an internal test of 118 questions, the correct document always appeared in the top 5 results."
       ],
-      logo: "images/Experience/logo-ai-center-del.png", // logo perusahaan (bulat di kiri)
+      logo: "images/Experience/TobaGuide/logo-ai-center-del.png", // logo perusahaan (bulat di kiri)
       gallery: [                             // tampil 4 foto, sisanya jadi kotak "+N"
-        "images/Experience/TobaGuide.png",
-        "images/Experience/Tobav1.png",
-        "images/Experience/Tobav2.png",
-        "images/Experience/Tobav3.png",
-        "images/Experience/Tobav4.png",
-        "images/Experience/Tobav5.png",
-        "images/Experience/Tobav6.png"
+        "images/Experience/TobaGuide/TobaGuide.png",
+        "images/Experience/TobaGuide/Tobav1.png",
+        "images/Experience/TobaGuide/Tobav2.png",
+        "images/Experience/TobaGuide/Tobav3.png",
+        "images/Experience/TobaGuide/Tobav4.png",
+        "images/Experience/TobaGuide/Tobav5.png",
+        "images/Experience/TobaGuide/Tobav6.png"
+      ]
+    },
+    {
+      role: "Team Member, Final Project (Tugas Akhir)",
+      company: "Institut Teknologi Del",
+      period: "2026 – Present",
+      description: "CyberGuard AI is our team's final project: a cybersecurity education platform built with Next.js that teaches users about online threats and helps them check suspicious links and voices.",
+      points: [
+        "Worked on the URL verification feature, which combines tools and rules (no machine learning model) and describes a link without passing judgment.",
+        "Created AI-generated (voice-cloned) versions of recorded speech with several cloning engines, to build the dataset for the AI voice detection model.",
+        "Tested all website features and measured the chatbot's response speed for the final report."
+      ],
+      logo: "",                              // logo (bulat di kiri). Kosong = ikon tas kerja
+      gallery: [                             // foto di folder images/Experience/TugasAkhir/
+        "images/Experience/TugasAkhir/home.png",
+        "images/Experience/TugasAkhir/materi-pembelajaran.png",
+        "images/Experience/TugasAkhir/artikel-phishing.png",
+        "images/Experience/TugasAkhir/chatbot-analisis-suara.png",
+        "images/Experience/TugasAkhir/chatbot-hasil-aman.png",
+        "images/Experience/TugasAkhir/verifikasi-link.png",
+        "images/Experience/TugasAkhir/metrik-deteksi-suara.png"
       ]
     }
   ],
@@ -676,7 +697,14 @@ const CONFIG = {
       icon: "fa-solid fa-shield-halved",
       description: "A cybersecurity education platform built as a team final project, with themed learning pages, rule-based URL verification, and AI voice detection.",
       tags: ["Next.js", "React", "TypeScript", "Python"],
-      image: "", gallery: [], demo: "", code: ""
+      image: "images/Portfolio/CyberGuard/home.png",
+      gallery: [
+        "images/Portfolio/CyberGuard/materi-pembelajaran.png",
+        "images/Portfolio/CyberGuard/chatbot-analisis-suara.png",
+        "images/Portfolio/CyberGuard/verifikasi-link.png",
+        "images/Portfolio/CyberGuard/metrik-deteksi-suara.png"
+      ],
+      demo: "", code: ""
     },
     {
       title: "Multi-Process Tic-Tac-Toe",
