@@ -9,7 +9,7 @@
 <meta property="og:description" content="AI engineering, software engineering, and fullstack development projects.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://portfolio-bona.vercel.app/">
-<meta property="og:image" content="https://portfolio-bona.vercel.app/images/TobaGuide.png">
+<meta property="og:image" content="https://portfolio-bona.vercel.app/images/Portfolio/TobaGuide.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Courier+Prime:wght@700&display=swap">
@@ -218,7 +218,7 @@ main{padding-top:calc(env(safe-area-inset-top,0px) + var(--nav-h) + 40px);paddin
 .focus-card p{margin:0;color:#d4e3f8;font-size:.89rem}
 .focus-card .go{margin-top:auto;padding-top:6px;font-size:.82rem;font-weight:600;color:var(--accent-2);display:inline-flex;align-items:center;gap:7px}
 @media (max-width:860px){.focus{grid-template-columns:1fr}}
-.proj.hide{display:none}
+.proj.hide,.cert.hide{display:none}
 .cover{width:100%;height:100%;display:grid;place-items:center;font-size:3.4rem;color:var(--accent-2);
   background:radial-gradient(closest-side,rgb(67 191 255 / .22),transparent),linear-gradient(150deg,var(--surface-2),var(--bg-2))}
 
@@ -359,12 +359,13 @@ main{padding-top:calc(env(safe-area-inset-top,0px) + var(--nav-h) + 40px);paddin
 .proj .links{display:flex;gap:10px;margin-top:auto;padding-top:4px}
 
 /* ---------- Achievements ---------- */
-.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:22px}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px}
 .cert{display:flex;flex-direction:column;cursor:pointer;text-align:left;padding:0;border:1px solid var(--line);color:inherit}
-.cert .thumb{aspect-ratio:4/3;max-width:100%;overflow:hidden;position:relative;background:var(--bg-2)}
-.cert .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.cert .body{align-content:start}
+.cert .thumb{aspect-ratio:1.45;max-width:100%;overflow:hidden;position:relative;background:#fff}
+.cert .thumb img{width:100%;height:100%;object-fit:contain;transition:transform .6s}
 .cert:hover .thumb img{transform:scale(1.07)}
-.cert .ribbon{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#06173a;box-shadow:0 0 0 0 var(--accent);animation:ringp 2.4s infinite}
+.cert .ribbon{position:absolute;bottom:12px;right:12px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#06173a;box-shadow:0 0 0 0 var(--accent);animation:ringp 2.4s infinite}
 @keyframes ringp{70%{box-shadow:0 0 0 10px rgb(67 191 255 / 0)}100%{box-shadow:0 0 0 0 rgb(67 191 255 / 0)}}
 .cert .body{padding:16px 18px 18px;display:grid;gap:4px}
 .cert h3{margin:0;font-size:.98rem;font-weight:700;line-height:1.35}
@@ -501,16 +502,15 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding-block:24px 3
    • Tambah item  : salin satu blok { ... } lalu tempel di bawahnya (pisahkan dengan koma)
    • Hapus item   : hapus blok { ... }-nya
    • FOTO / GAMBAR — cara menambahkan:
-       1. Di folder yang sama dengan file HTML ini, buat folder bernama  images
-       2. Masukkan foto ke folder itu. Pakai nama tanpa spasi, misal  edu-1.jpg
-       3. Tulis path-nya di CONFIG di dalam tanda kutip, misal  "images/edu-1.jpg"
-          Susunan folder:
-            Website_Profil_Bona/
-            ├── index.html            (file ini)
-            └── images/
-                ├── foto_Bona.jpg
-                ├── edu-1.jpg
-                └── ...
+       1. Masukkan foto ke folder yang sesuai:
+            images/Profile/      foto profil
+            images/Education/    foto pendidikan
+            images/Experience/   foto & logo pengalaman
+            images/Portfolio/    gambar proyek
+            images/AI/           sertifikat AI
+            images/DEVOPS/       sertifikat DevOps
+       2. Pakai nama file tanpa spasi, misal  sertifikat-react.png
+       3. Tulis path-nya di CONFIG di dalam tanda kutip, misal  "images/AI/sertifikat-react.png"
        • Huruf besar/kecil dan ekstensi harus sama persis (.jpg ≠ .JPG ≠ .jpeg ≠ .png).
        • Jika path salah, website menampilkan kotak kuning "Foto tidak ditemukan" beserta path-nya.
        • Jika dikosongkan ("") proyek memakai sampul ikon otomatis.
@@ -526,7 +526,7 @@ const CONFIG = {
     initials:  "BP",
     headline:  "Computer Technology Student at Institut Teknologi Del",
     roles: ["AI Engineer", "Software Engineer", "Fullstack Developer"],   // teks yang diketik bergantian
-    photo: "images/foto_Bona.jpg",
+    photo: "images/Profile/foto_Bona.jpg",
     availability: "Open to Internships",
     location: "Balige, North Sumatra, Indonesia",
     email: "bonapanjaitan59@gmail.com",
@@ -589,12 +589,12 @@ const CONFIG = {
         "Participated in the Del Artificial Intelligence Hackathon 2026 with team CodeCrafters",
         "Completed year-end projects on time"
       ],
-      image: "images/BOnaa.jpeg",            // FOTO UTAMA (besar, di atas)
+      image: "images/Education/BOnaa.jpeg",            // FOTO UTAMA (besar, di atas)
       gallery: [                             // FOTO DOKUMENTASI — tambah baris sebanyak yang Anda mau
-        "images/PA1.jpeg",
-        "images/PA2.jpeg",
-        "images/PA2v2.jpeg",
-        "images/TA_Sempro.jpeg"              // baris terakhir tanpa koma
+        "images/Education/PA1.jpeg",
+        "images/Education/PA2.jpeg",
+        "images/Education/PA2v2.jpeg",
+        "images/Education/TA_Sempro.jpeg"              // baris terakhir tanpa koma
       ]
     }
   ],
@@ -635,7 +635,7 @@ const CONFIG = {
         "Added JWT login, user and admin roles, and request limits to protect the AI quota.",
         "In an internal test of 118 questions, the correct document always appeared in the top 5 results."
       ],
-      logo: "images/Logo_AI_CENTER DEL.png", // logo perusahaan (bulat di kiri)
+      logo: "images/Experience/logo-ai-center-del.png", // logo perusahaan (bulat di kiri)
       gallery: [                             // tampil 4 foto, sisanya jadi kotak "+N"
         "images/Experience/TobaGuide.png",
         "images/Experience/Tobav1.png",
@@ -658,14 +658,14 @@ const CONFIG = {
       icon: "fa-solid fa-map-location-dot",
       description: "An AI travel assistant for Lake Toba. It answers visitors' questions and plans multi-day itineraries from 2,800+ chunks of official data using RAG.",
       tags: ["Python", "FastAPI", "RAG", "Supabase", "Gemini", "Next.js"],
-      image: "images/TobaGuide.png",
+      image: "images/Portfolio/TobaGuide.png",
       gallery: [                             // foto tambahan — bisa digeser kanan/kiri
-        "images/Tobav1.png",
-        "images/Tobav2.png",
-        "images/Tobav3.png",
-        "images/Tobav4.png",
-        "images/Tobav5.png",
-        "images/Tobav6.png"
+        "images/Portfolio/Tobav1.png",
+        "images/Portfolio/Tobav2.png",
+        "images/Portfolio/Tobav3.png",
+        "images/Portfolio/Tobav4.png",
+        "images/Portfolio/Tobav5.png",
+        "images/Portfolio/Tobav6.png"
       ],
       demo: "",                              // link website. Jika diisi, tombol "Demo" muncul otomatis
       code: ""                               // link GitHub. Jika diisi, tombol "Code" muncul otomatis
@@ -697,9 +697,93 @@ const CONFIG = {
   ],
 
   // ---------------- ACHIEVEMENTS / SERTIFIKAT ----------------
-  // Tambah sertifikat: salin satu baris { ... }, pisahkan dengan koma
+  // CARA MENAMBAH: salin satu blok { ... }, tempel di bawahnya, lalu ganti isinya.
+  // category : nama kelompok untuk tombol filter. Kategori baru (misal "Web") otomatis membuat tombol baru
+  // image    : gambar sertifikat (.png / .jpg). File PDF tidak bisa dipakai di sini
+  // link     : PDF atau link verifikasi. Boleh kosong, tombolnya akan membuka gambar
+  // date     : boleh kosong
   achievements: [
-    { title: "Del Artificial Intelligence Hackathon 2026", issuer: "AI Research Center, Institut Teknologi Del", date: "August 28, 2026", image: "images/Hackathon_VIII_2026.png", link: "images/Hackathon_VIII_2026.pdf", description: "Certificate of Appreciation for active participation with team CodeCrafters. The challenge was to build an AI tourism assistant for Lake Toba." }
+    {
+      category: "AI",
+      title: "Del Artificial Intelligence Hackathon 2026",
+      issuer: "AI Research Center, Institut Teknologi Del",
+      date: "August 28, 2026",
+      image: "images/AI/hackathon-del-ai-2026.png",
+      link: "images/AI/hackathon-del-ai-2026.pdf",
+      description: "Certificate of Appreciation for active participation with team CodeCrafters. The challenge was to build an AI tourism assistant for Lake Toba."
+    },
+    {
+      category: "AI",
+      title: "Intro to Machine Learning",
+      issuer: "Kaggle",
+      date: "November 6, 2026",
+      image: "images/AI/kaggle-intro-to-machine-learning.png",
+      link: "",
+      description: "Certificate of Completion for the Kaggle Learn course Intro to Machine Learning."
+    },
+    {
+      category: "AI",
+      title: "Introduction to Artificial Intelligence",
+      issuer: "Simplilearn SkillUp",
+      date: "November 6, 2026",
+      image: "images/AI/simplilearn-intro-to-ai.png",
+      link: "images/AI/simplilearn-intro-to-ai.pdf",
+      description: "Certificate of Completion. Certificate code: 10999245."
+    },
+    {
+      category: "AI",
+      title: "Python",
+      issuer: "Kaggle",
+      date: "November 5, 2026",
+      image: "images/AI/kaggle-python.png",
+      link: "",
+      description: "Certificate of Completion for the Kaggle Learn course Python."
+    },
+    {
+      category: "AI",
+      title: "Pandas",
+      issuer: "Kaggle",
+      date: "November 5, 2026",
+      image: "images/AI/kaggle-pandas.png",
+      link: "",
+      description: "Certificate of Completion for the Kaggle Learn course Pandas."
+    },
+    {
+      category: "AI",
+      title: "Seminar: Artificial Intelligence & Christian Faith",
+      issuer: "Institut Teknologi Del & PT Epsindo Prima Solusi",
+      date: "November 21, 2026",
+      image: "images/AI/seminar-ai-christian-faith.jpg",
+      link: "",
+      description: "Certificate of participation in the seminar."
+    },
+    {
+      category: "DevOps",
+      title: "Introduction to DevOps and Site Reliability Engineering (LFS162)",
+      issuer: "The Linux Foundation",
+      date: "November 5, 2026",
+      image: "images/DEVOPS/linux-foundation-devops-sre.png",
+      link: "images/DEVOPS/linux-foundation-devops-sre.pdf",
+      description: "Certificate of completion. Certificate ID: LF-yjr4rae6m7."
+    },
+    {
+      category: "DevOps",
+      title: "Docker Fundamental",
+      issuer: "Btech Academy",
+      date: "",
+      image: "images/DEVOPS/btech-docker-fundamental.png",
+      link: "",
+      description: "Certificate of Achievement. Certificate number: C01002-00000-50827."
+    },
+    {
+      category: "DevOps",
+      title: "Linux System Administration",
+      issuer: "Btech Academy",
+      date: "",
+      image: "images/DEVOPS/btech-linux-system-administration.png",
+      link: "",
+      description: "Certificate of Achievement. Certificate number: C01001-00000-50828."
+    }
   ],
 
   // ---------------- CONTACT ----------------
@@ -935,13 +1019,16 @@ const CONFIG = {
 
     achievements(){
       anim = 0;
-      return title("Achievements & Certificates") + `<div class="certs">${C.achievements.map((c, k) => `
-        <button type="button" class="card glow cert" data-cert="${k}"${A("up")}>
+      const cats = ["All", ...new Set(C.achievements.map(c => c.category).filter(Boolean))];
+      return title("Achievements & Certificates") +
+        (cats.length > 2 ? `<div class="chips"${A()} role="group" aria-label="Filter certificates">${cats.map((c, i) => `<button type="button" class="chip${i ? "" : " on"}" data-cert-filter="${esc(c)}">${esc(c)} (${i ? C.achievements.filter(x => x.category === c).length : C.achievements.length})</button>`).join("")}</div>` : "") +
+        `<div class="certs">${C.achievements.map((c, k) => `
+        <button type="button" class="card glow cert" data-cat="${esc(c.category)}" data-cert="${k}"${A("up")}>
           <div class="thumb">${img(c.image, c.title)}<span class="ribbon">${ic("fa-solid fa-award")}</span></div>
           <div class="body">
             <h3>${esc(c.title)}</h3>
             <span class="iss">${esc(c.issuer)}</span>
-            <span class="when">${esc(c.date)}</span>
+            ${c.date ? `<span class="when">${esc(c.date)}</span>` : ""}
             <span class="vd">View Details ${ic("fa-solid fa-arrow-right")}</span>
           </div>
         </button>`).join("")}</div>`;
@@ -1062,6 +1149,12 @@ const CONFIG = {
     if (e.target.closest("#brand")) { show(C.menu[0].id); return; }
     const fc = e.target.closest("[data-focus]"); if (fc) { filterProjects(fc.dataset.focus); show("portfolio"); return; }
     const rf = e.target.closest("[data-role-filter]"); if (rf) { filterProjects(rf.dataset.roleFilter); return; }
+    const cf = e.target.closest("[data-cert-filter]");
+    if (cf) {
+      $$("[data-cert-filter]").forEach(c => c.classList.toggle("on", c === cf));
+      $$(".cert").forEach(c => c.classList.toggle("hide", cf.dataset.certFilter !== "All" && c.dataset.cat !== cf.dataset.certFilter));
+      return;
+    }
     const f = e.target.closest("[data-skill-filter]");
     if (f) {
       $$("[data-skill-filter]").forEach(c => c.classList.toggle("on", c === f));
@@ -1163,9 +1256,9 @@ const CONFIG = {
     const c = C.achievements[k];
     openModal(`<div class="modal-box">${X}<div class="m-img">${img(c.image, c.title)}</div><div class="m-body">
       <h3>${esc(c.title)}</h3>
-      <div class="meta"><span>${ic("fa-solid fa-building-columns")}${esc(c.issuer)}</span><span>${ic("fa-regular fa-calendar")}${esc(c.date)}</span></div>
+      <div class="meta"><span>${ic("fa-solid fa-building-columns")}${esc(c.issuer)}</span>${c.date ? `<span>${ic("fa-regular fa-calendar")}${esc(c.date)}</span>` : ""}</div>
       ${c.description ? `<p>${esc(c.description)}</p>` : ""}
-      ${c.link ? `<a class="btn primary" style="justify-self:start" href="${esc(c.link)}"${ext(c.link)}>${ic("fa-solid fa-certificate")} View Credential</a>` : ""}
+      ${c.link || c.image ? `<a class="btn primary" style="justify-self:start" href="${esc(c.link || c.image)}" target="_blank" rel="noopener">${ic("fa-solid fa-certificate")} View Credential</a>` : ""}
       </div></div>`);
   }
   /* ---------- Full-screen photo viewer ---------- */
