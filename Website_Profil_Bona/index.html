@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bona Maruli Panjaitan</title>
-<meta name="description" content="Personal portfolio of Bona Maruli Panjaitan">
+<title>Bona Maruli Panjaitan - Portfolio</title>
+<meta name="description" content="Portfolio of Bona Maruli Panjaitan, a Computer Technology student working in AI engineering, software engineering, and fullstack development.">
+<meta property="og:title" content="Bona Maruli Panjaitan - Portfolio">
+<meta property="og:description" content="AI engineering, software engineering, and fullstack development projects.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portfolio-bona.vercel.app/">
+<meta property="og:image" content="https://portfolio-bona.vercel.app/images/TobaGuide.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Courier+Prime:wght@700&display=swap">
@@ -109,6 +114,7 @@ main{padding-top:calc(env(safe-area-inset-top,0px) + var(--nav-h) + 40px);paddin
 /* Section title like the reference: accent bar + trailing line */
 .sec-title{display:flex;align-items:center;gap:16px;margin:0 0 30px}
 .sec-title h2{margin:0;font-family:var(--font-head);font-weight:700;font-size:clamp(1.6rem,3.4vw,2rem);padding-left:16px;border-left:4px solid var(--accent);line-height:1.2;white-space:nowrap}
+@media (max-width:560px){.sec-title h2{white-space:normal}}
 .sec-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
 
 /* Shared card */
@@ -159,13 +165,13 @@ main{padding-top:calc(env(safe-area-inset-top,0px) + var(--nav-h) + 40px);paddin
 .stats div b{display:block;font-size:1.8rem;font-weight:800;line-height:1;color:var(--accent-2);font-variant-numeric:tabular-nums}
 .stats div span{font-size:.8rem;color:var(--muted)}
 
-.photo-frame{position:relative;width:min(380px,100%);aspect-ratio:4/3.2;margin-left:auto;animation:float 6s ease-in-out infinite}
+.photo-frame{position:relative;width:min(330px,100%);aspect-ratio:4/4.7;margin-left:auto;animation:float 6s ease-in-out infinite}
 .photo-frame::before{content:"";position:absolute;inset:-3px;border-radius:20px;
   background:conic-gradient(from var(--ang,0deg),var(--accent),transparent 30%,var(--brand),transparent 70%,var(--accent));
   animation:turn 4s linear infinite;filter:blur(.5px)}
 .photo-frame::after{content:"";position:absolute;inset:-18px;border-radius:30px;background:radial-gradient(closest-side,rgb(67 191 255 / .35),transparent);z-index:-1}
 .photo-frame .inner{position:absolute;inset:0;border-radius:18px;overflow:hidden;background:var(--bg-2)}
-.photo-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes turn{to{--ang:360deg}}
 @keyframes float{50%{transform:translateY(-12px)}}
@@ -181,7 +187,7 @@ main{padding-top:calc(env(safe-area-inset-top,0px) + var(--nav-h) + 40px);paddin
 .avatar{position:relative;z-index:1;width:124px;height:124px;margin:0 auto 14px;border-radius:50%;padding:4px;
   background:conic-gradient(from var(--ang,0deg),var(--accent),var(--brand),var(--accent-2),var(--accent));animation:turn 5s linear infinite}
 .avatar .in{width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--bg-2);display:grid;place-items:center;font-weight:800;font-size:2.2rem;color:var(--accent-2)}
-.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:center top}
 .profile-card h3{position:relative;z-index:1;margin:0 0 8px;font-size:1.3rem;font-weight:700}
 .avail{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;font-size:.78rem;color:var(--ok);padding:4px 14px;border-radius:999px;border:1px solid rgb(61 220 151 / .4);background:rgb(61 220 151 / .08)}
 .avail i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:pulse 1.8s infinite}
@@ -202,6 +208,19 @@ main{padding-top:calc(env(safe-area-inset-top,0px) + var(--nav-h) + 40px);paddin
 .soc{display:flex;flex-wrap:wrap;gap:12px}
 .soc a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--muted);color:var(--ink);transition:all .3s}
 .soc a:hover{border-color:var(--accent);background:var(--accent);color:#06173a;transform:translateY(-4px) rotate(360deg)}
+
+/* ---------- What I Do (3 role) ---------- */
+.focus-title{margin-top:64px}
+.focus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.focus-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:26px 24px;text-align:left;cursor:pointer}
+.focus-ic{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;font-size:1.4rem;color:#06173a;background:linear-gradient(135deg,var(--accent-2),var(--accent))}
+.focus-card h3{margin:4px 0 0;font-size:1.12rem;font-weight:700;line-height:1.3}
+.focus-card p{margin:0;color:#d4e3f8;font-size:.89rem}
+.focus-card .go{margin-top:auto;padding-top:6px;font-size:.82rem;font-weight:600;color:var(--accent-2);display:inline-flex;align-items:center;gap:7px}
+@media (max-width:860px){.focus{grid-template-columns:1fr}}
+.proj.hide{display:none}
+.cover{width:100%;height:100%;display:grid;place-items:center;font-size:3.4rem;color:var(--accent-2);
+  background:radial-gradient(closest-side,rgb(67 191 255 / .22),transparent),linear-gradient(150deg,var(--surface-2),var(--bg-2))}
 
 /* ---------- Education ---------- */
 .edu-list{display:grid;gap:26px}
@@ -307,7 +326,7 @@ main{padding-top:calc(env(safe-area-inset-top,0px) + var(--nav-h) + 40px);paddin
 @media (max-width:560px){.exp{grid-template-columns:1fr;padding:22px}.exp-logo{width:64px;height:64px}}
 
 /* ---------- Portfolio ---------- */
-.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px}
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:22px}
 .proj{display:flex;flex-direction:column}
 .proj .thumb{position:relative;aspect-ratio:16/10;max-width:100%;overflow:hidden;background:var(--bg-2)}
 .proj .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
@@ -334,9 +353,9 @@ main{padding-top:calc(env(safe-area-inset-top,0px) + var(--nav-h) + 40px);paddin
 .proj .over{cursor:zoom-in}
 .proj .body{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
 .proj h3{margin:0;font-size:1.05rem;font-weight:700;line-height:1.35}
-.proj p{margin:0;color:var(--muted);font-size:.86rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.proj p{margin:0;color:var(--muted);font-size:.86rem;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
-.tags li{font-size:.72rem;font-weight:500;padding:3px 10px;border-radius:6px;background:rgb(67 191 255 / .12);color:var(--accent-2);border:1px solid rgb(67 191 255 / .2)}
+.tags li,.tags .tag{font-size:.72rem;font-weight:500;padding:3px 10px;border-radius:6px;background:rgb(67 191 255 / .12);color:var(--accent-2);border:1px solid rgb(67 191 255 / .2)}
 .proj .links{display:flex;gap:10px;margin-top:auto;padding-top:4px}
 
 /* ---------- Achievements ---------- */
@@ -494,7 +513,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding-block:24px 3
                 └── ...
        • Huruf besar/kecil dan ekstensi harus sama persis (.jpg ≠ .JPG ≠ .jpeg ≠ .png).
        • Jika path salah, website menampilkan kotak kuning "Foto tidak ditemukan" beserta path-nya.
-       • Jika dikosongkan ("") akan tampil kotak "Tambahkan foto".
+       • Jika dikosongkan ("") proyek memakai sampul ikon otomatis.
    • Link kosong ("") tidak akan ditampilkan
    • Ikon         : pakai nama ikon Font Awesome, cari di https://fontawesome.com/search?ic=free
                     contoh "fa-brands fa-python", "fa-solid fa-database". Kosongkan = pakai inisial.
@@ -505,79 +524,120 @@ const CONFIG = {
     fullName:  "Bona Maruli Panjaitan",
     shortName: "Bona",                       // tampil besar di hero: "I'm Bona!"
     initials:  "BP",
-    headline:  "Tulis Headline Anda",        // contoh: "AI Engineer & DevOps Enthusiast"
-    roles: ["AI ENGINEER", "Fullstack AI", ],   // teks yang diketik bergantian
-    photo: "images/foto_Bona.jpg",                               // contoh: "images/foto.jpg"
-    availability: "Available for Hire",
-    location: "Balige, Sumatera Utara, 	22384",
+    headline:  "Computer Technology Student at Institut Teknologi Del",
+    roles: ["AI Engineer", "Software Engineer", "Fullstack Developer"],   // teks yang diketik bergantian
+    photo: "images/foto_Bona.jpg",
+    availability: "Open to Internships",
+    location: "Balige, North Sumatra, Indonesia",
     email: "bonapanjaitan59@gmail.com",
-    github: "github.com/Bonamaruli/",                              // contoh: "https://github.com/username"
-    cvLink: "",                              // link CV (PDF / Google Drive)
+    github: "https://github.com/Bonamaruli", // wajib diawali https://
+    cvLink: "",                              // link CV (PDF / Google Drive). Jika diisi, tombol "Download CV" muncul otomatis
     about: [
-      "Diploma student in Computer Technology at the Del Institute of Technology , focused on building AI-powered applications and interactive, efficient, and modern software.",
-      "Experienced in developing RAG-based chatbots, a URL verification system, and an AI voice detection system that identifies whether a voice is real or AI-generated by fine-tuning the AASIST and XLS-R models.",
-      "A responsible team player who learns new things quickly. I am currently looking for an internship opportunity to keep learning and contribute to real projects."
-    
+      "I am a Diploma student in Computer Technology at Institut Teknologi Del, working across AI engineering, software engineering, and fullstack development.",
+      "I built the backend of a RAG-based tourism chatbot for Lake Toba, and I am part of the team behind CyberGuard AI, a cybersecurity education platform with URL verification and AI voice detection.",
+      "I am a responsible team player who learns quickly, and I am looking for an internship where I can contribute to real projects."
     ]
   },
+
+  // ---------------- 3 BIDANG / ROLE (kartu "What I Do" di About + filter di Portfolio) ----------------
+  // id dipakai di bagian portfolio:  roles: ["ai", "software", "fullstack"]
+  focus: [
+    {
+      id: "ai",
+      title: "AI Engineering",
+      icon: "fa-solid fa-brain",
+      description: "Building assistants that answer from real data, from document cleaning and vector search to the language model.",
+      skills: ["Python", "RAG", "Gemini API", "pgvector"]
+    },
+    {
+      id: "software",
+      title: "Software Engineering",
+      icon: "fa-solid fa-microchip",
+      description: "Writing systems-level programs and automating Linux servers so that setups can be repeated reliably.",
+      skills: ["C", "Linux", "Git", "Ansible"]
+    },
+    {
+      id: "fullstack",
+      title: "Fullstack Development",
+      icon: "fa-solid fa-layer-group",
+      description: "Developing web applications end to end: interface, API, authentication, and database.",
+      skills: ["Next.js", "TypeScript", "FastAPI", "Supabase"]
+    }
+  ],
 
   // ---------------- SOSIAL MEDIA (dipakai di About & Contact) ----------------
   // color: warna kotak ikon di halaman Contact
   socials: [
-    { name: "LinkedIn",  desc: "Connect professionally", handle: "Bona Maruli Panjaitan", url: "https://www.linkedin.com/in/bona-panjaitan-651b693a9/",                        icon: "fa-brands fa-linkedin-in", color: "#0a66c2" },
-    { name: "GitHub",    desc: "See my code",            handle: "github.com/Bonamaruli",             url: "https://github.com/Bonamaruli",                        icon: "fa-brands fa-github",      color: "#24292f" },
-    { name: "WhatsApp",  desc: "Chat with me",           handle: "+62 822-2139-9791",     url: "https://wa.me/6282221399791", icon: "fa-brands fa-whatsapp", color: "#1fa855" },
-    { name: "Email",     desc: "Send me an email",       handle: "bonapanjaitan59@gmail.com", url: "mailto:bonapanjaitan59@gmail.com", icon: "fa-solid fa-envelope", color: "#1e88e5" },
-    { name: "Instagram", desc: "Follow my journey",      handle: "@username",             url: "https://www.instagram.com/bonaapanjaitan?utm_source=ig_web_button_share_sheet&psln=ZDNlZDc0MzIxNw==",                        icon: "fa-brands fa-instagram",   color: "#c13584" }
+    { name: "LinkedIn",  desc: "Connect professionally", handle: "linkedin.com/in/bona-panjaitan-651b693a9", url: "https://www.linkedin.com/in/bona-panjaitan-651b693a9/", icon: "fa-brands fa-linkedin-in", color: "#0a66c2" },
+    { name: "GitHub",    desc: "See my code",            handle: "github.com/Bonamaruli",    url: "https://github.com/Bonamaruli",             icon: "fa-brands fa-github",    color: "#24292f" },
+    { name: "WhatsApp",  desc: "Chat with me",           handle: "+62 822-2139-9791",        url: "https://wa.me/6282221399791",               icon: "fa-brands fa-whatsapp",  color: "#1fa855" },
+    { name: "Email",     desc: "Send me an email",       handle: "bonapanjaitan59@gmail.com", url: "mailto:bonapanjaitan59@gmail.com",         icon: "fa-solid fa-envelope",   color: "#1e88e5" },
+    { name: "Instagram", desc: "Follow my journey",      handle: "@bonaapanjaitan",          url: "https://www.instagram.com/bonaapanjaitan",  icon: "fa-brands fa-instagram", color: "#c13584" }
   ],
 
   // ---------------- PENDIDIKAN ----------------
   education: [
     {
-      degree: "D3 Teknologi Komputer",
+      degree: "Diploma 3 (D3) in Computer Technology",
       school: "Institut Teknologi Del",
-      location: "Toba, Sumatera Utara",
+      location: "Toba, North Sumatra",
       period: "2024 – 2027",
       status: "Ongoing",                     // contoh: "Ongoing" atau "Graduated". Kosongkan untuk menyembunyikan
-      description: "Berfokus pada pengembangan chatbot dan perangkat lunak yang interaktif, efisien, dan modern. Mempelajari berbagai bahasa pemrograman dan framework untuk membangun aplikasi yang mudah digunakan dan bermanfaat bagi penggunanya..",
-      achievements: ["Aktif dalam organisasi Himpunan", "Mengikuti kompetisi pengembangan chatbot untuk menambah pengalaman dan mengasah kemampuan", "Menyelesaikan proyek akhir tepat waktu"],
-      image: "images/BOnaa.jpeg",                             // FOTO UTAMA (besar, di atas). contoh: "images/edu-utama.jpg"
+      description: "Focused on developing chatbots and interactive, efficient, modern software, while learning the programming languages and frameworks needed to build applications that are useful and easy to use.",
+      achievements: [
+        "Active member of the student association (Himpunan)",
+        "Participated in the Del Artificial Intelligence Hackathon 2026 with team CodeCrafters",
+        "Completed year-end projects on time"
+      ],
+      image: "images/BOnaa.jpeg",            // FOTO UTAMA (besar, di atas)
       gallery: [                             // FOTO DOKUMENTASI — tambah baris sebanyak yang Anda mau
-        "images/PA1.jpeg",                                  // contoh: "images/edu-1.jpg",
-        "images/PA2.jpeg",                                  // contoh: "images/edu-2.jpg",
+        "images/PA1.jpeg",
+        "images/PA2.jpeg",
         "images/PA2v2.jpeg",
-        "images/TA_Sempro.jpeg"                                   // contoh: "images/edu-3.jpg"   (baris terakhir tanpa koma)
+        "images/TA_Sempro.jpeg"              // baris terakhir tanpa koma
       ]
     }
   ],
 
   // ---------------- SKILLS ----------------
-  // level: 0–100 (opsional, kosongkan/hapus jika tidak ingin bar)
+  // level: 0–100 (opsional). Tambahkan misalnya  level: 80  jika ingin menampilkan bar
   skills: [
-    { name: "Python",     category: "Programming", icon: "fa-brands fa-python",   level: 80 },
-    { name: "JavaScript", category: "Programming", icon: "fa-brands fa-js",       level: 70 },
-    { name: "HTML5",      category: "Web",         icon: "fa-brands fa-html5",    level: 85 },
-    { name: "CSS3",       category: "Web",         icon: "fa-brands fa-css3-alt", level: 80 },
-    { name: "React",      category: "Web",         icon: "fa-brands fa-react",    level: 60 },
-    { name: "Node.js",    category: "Web",         icon: "fa-brands fa-node-js",  level: 60 },
-    { name: "Docker",     category: "DevOps",      icon: "fa-brands fa-docker",   level: 60 },
-    { name: "Linux",      category: "DevOps",      icon: "fa-brands fa-linux",    level: 65 },
-    { name: "Git",        category: "Tools",       icon: "fa-brands fa-git-alt",  level: 75 },
-    { name: "MySQL",      category: "Database",    icon: "fa-solid fa-database",  level: 70 },
-    { name: "Skill Lain", category: "AI",          icon: "",                      level: 50 }
+    { name: "Python",     category: "Programming", icon: "fa-brands fa-python" },
+    { name: "JavaScript", category: "Programming", icon: "fa-brands fa-js" },
+    { name: "TypeScript", category: "Programming", icon: "" , short: "TS" },
+    { name: "C",          category: "Programming", icon: "" , short: "C" },
+    { name: "RAG",        category: "AI",          icon: "fa-solid fa-brain" },
+    { name: "Gemini API", category: "AI",          icon: "fa-solid fa-robot" },
+    { name: "Next.js",    category: "Web",         icon: "" , short: "N" },
+    { name: "React",      category: "Web",         icon: "fa-brands fa-react" },
+    { name: "Node.js",    category: "Web",         icon: "fa-brands fa-node-js" },
+    { name: "FastAPI",    category: "Web",         icon: "fa-solid fa-bolt" },
+    { name: "HTML5",      category: "Web",         icon: "fa-brands fa-html5" },
+    { name: "CSS3",       category: "Web",         icon: "fa-brands fa-css3-alt" },
+    { name: "MySQL",      category: "Database",    icon: "fa-solid fa-database" },
+    { name: "Supabase",   category: "Database",    icon: "fa-solid fa-server" },
+    { name: "Linux",      category: "DevOps",      icon: "fa-brands fa-linux" },
+    { name: "Docker",     category: "DevOps",      icon: "fa-brands fa-docker" },
+    { name: "Ansible",    category: "DevOps",      icon: "fa-solid fa-gears" },
+    { name: "Git",        category: "Tools",       icon: "fa-brands fa-git-alt" }
   ],
 
   // ---------------- PENGALAMAN ----------------
   experience: [
     {
       role: "Backend & AI Engineer",
-      company: "INSTITUT TEKNOLOGI DEL",
+      company: "Institut Teknologi Del",
       period: "2026 – Present",
-      description: "Proyek ini bertujuan untuk mengembangkan Asisten Wisata Cerdas Danau Toba dengan mengintegrasikan Artificial Intelligence (AI) dan basis data vektor. Inti dari sistem ini terletak pada pemanfaatan Retrieval-Augmented Generation (RAG), sehingga chatbot hanya menjawab berdasarkan data resmi panitia dan tidak mengarang informasi. Sistem ini menawarkan empat fitur utama: Pencarian Semantik yang memahami maksud pertanyaan wisatawan, bukan sekadar kata kunci; Penyusunan Itinerary yang dikelompokkan per kabupaten agar rencana perjalanan lebih realistis; Pengolahan Data Multi-Kategori yang membersihkan data mentah (destinasi, hotel, restoran, kuliner khas, transportasi, dan artikel) menjadi sekitar 2.800 potongan data siap cari; serta Autentikasi dan Pembatasan Request dengan peran pengguna dan admin untuk menjaga keamanan dan kuota layanan AI..",
-      points: ["Membangun backend chatbot RAG (FastAPI, Supabase pgvector, Gemini), pipeline pembersihan 13 dari 14 sheet dataset resmi, serta sistem login berbasis JWT dengan pembatasan request.", "Chatbot mampu menjawab pertanyaan destinasi, akomodasi, kuliner, transportasi, dan itinerary multi-hari berdasarkan data resmi. Pada uji internal dengan 118 pertanyaan uji, dokumen yang benar selalu muncul di 5 hasil teratas."],
-      logo: "images/Logo_AI_CENTER DEL.png",                              // logo perusahaan (bulat di kiri). contoh: "images/logo-pt.png"
+      description: "Developing TobaGuide, a smart travel assistant for Lake Toba that uses Retrieval-Augmented Generation (RAG) to answer from official data.",
+      points: [
+        "Built the RAG chatbot backend with FastAPI, Supabase pgvector, and Gemini.",
+        "Cleaned 13 of the 14 official dataset sheets into about 2,800 searchable chunks covering destinations, hotels, food, transport, and articles.",
+        "Added JWT login, user and admin roles, and request limits to protect the AI quota.",
+        "In an internal test of 118 questions, the correct document always appeared in the top 5 results."
+      ],
+      logo: "images/Logo_AI_CENTER DEL.png", // logo perusahaan (bulat di kiri)
       gallery: [                             // tampil 4 foto, sisanya jadi kotak "+N"
-        "images/Experience/TobaGuide.png",                                  // contoh: "images/exp1-1.jpg",
+        "images/Experience/TobaGuide.png",
         "images/Experience/Tobav1.png",
         "images/Experience/Tobav2.png",
         "images/Experience/Tobav3.png",
@@ -585,26 +645,21 @@ const CONFIG = {
         "images/Experience/Tobav5.png",
         "images/Experience/Tobav6.png"
       ]
-    },
-    {
-      role: "Nama Posisi",
-      company: "Nama Organisasi",
-      period: "20XX",
-      description: "Ringkasan singkat pengalaman ini.",
-      points: [],
-      logo: "",
-      gallery: []
     }
   ],
 
   // ---------------- PORTFOLIO / PROYEK ----------------
+  // roles : id dari bagian "focus" di atas, untuk filter
+  // icon  : sampul otomatis jika image masih kosong
   portfolio: [
     {
       title: "TobaGuide",
-      description: "Wisatawan sulit menemukan info Danau Toba yang sesuai kebutuhan. TobaGuide AI menjawab pertanyaan dan menyusun itinerary dari 2.800+ potongan data resmi memakai RAG, tanpa mengarang jawaban.",
+      roles: ["ai", "fullstack"],
+      icon: "fa-solid fa-map-location-dot",
+      description: "An AI travel assistant for Lake Toba. It answers visitors' questions and plans multi-day itineraries from 2,800+ chunks of official data using RAG.",
       tags: ["Python", "FastAPI", "RAG", "Supabase", "Gemini", "Next.js"],
-      image: "images/TobaGuide.png" ,
-      gallery: [                             // foto tambahan — bisa digeser kanan/kiri. Tambah baris sesuai kebutuhan
+      image: "images/TobaGuide.png",
+      gallery: [                             // foto tambahan — bisa digeser kanan/kiri
         "images/Tobav1.png",
         "images/Tobav2.png",
         "images/Tobav3.png",
@@ -612,36 +667,46 @@ const CONFIG = {
         "images/Tobav5.png",
         "images/Tobav6.png"
       ],
-      demo: "",
-      code: ""
+      demo: "",                              // link website. Jika diisi, tombol "Demo" muncul otomatis
+      code: ""                               // link GitHub. Jika diisi, tombol "Code" muncul otomatis
     },
     {
-      title: "Judul Proyek 2",
-      description: "Deskripsi singkat proyek kedua.",
-      tags: ["Docker", "Kubernetes", "CI/CD"],
-      image: "", demo: "", code: ""
+      title: "CyberGuard AI",
+      roles: ["fullstack", "ai"],
+      icon: "fa-solid fa-shield-halved",
+      description: "A cybersecurity education platform built as a team final project, with themed learning pages, rule-based URL verification, and AI voice detection.",
+      tags: ["Next.js", "React", "TypeScript", "Python"],
+      image: "", gallery: [], demo: "", code: ""
     },
     {
-      title: "Judul Proyek 3",
-      description: "Deskripsi singkat proyek ketiga.",
-      tags: ["React", "Node.js", "MySQL"],
-      image: "", demo: "", code: ""
+      title: "Multi-Process Tic-Tac-Toe",
+      roles: ["software"],
+      icon: "fa-solid fa-terminal",
+      description: "A terminal game in C where separate processes play together, using semaphores for turns, shared memory for the board, and message queues for notifications.",
+      tags: ["C", "Linux", "IPC", "Makefile"],
+      image: "", gallery: [], demo: "", code: ""
+    },
+    {
+      title: "Automated DNS Infrastructure",
+      roles: ["software"],
+      icon: "fa-solid fa-network-wired",
+      description: "A team networking project on Rocky Linux virtual machines. I administered the BIND9 DNS server and automated its configuration with Ansible playbooks.",
+      tags: ["Ansible", "BIND9", "Rocky Linux", "VMware"],
+      image: "", gallery: [], demo: "", code: ""
     }
   ],
 
   // ---------------- ACHIEVEMENTS / SERTIFIKAT ----------------
+  // Tambah sertifikat: salin satu baris { ... }, pisahkan dengan koma
   achievements: [
-    { title: "DEL ARTIFICIAL INTELIGENCE HACKATHON", issuer: "PUSAT PENELITIAN ARTIFICIAL INTELIGENCE INSTITUT TEKNOLOGI DEL", date: "Agustus, 28, 2026", image: "images/Hackathon_VIII_2026.png", link: "images/Hackathon_VIII_2026.pdf", description: "Kompetisi kampus untuk membangun asisten AI pariwisata Danau Toba." },
-    { title: "Nama Sertifikat 2", issuer: "Penerbit", date: "Month 20XX", image: "", link: "", description: "" },
-    { title: "Nama Sertifikat 3", issuer: "Penerbit", date: "Month 20XX", image: "", link: "", description: "" },
-    { title: "Nama Sertifikat 4", issuer: "Penerbit", date: "Month 20XX", image: "", link: "", description: "" }
+    { title: "Del Artificial Intelligence Hackathon 2026", issuer: "AI Research Center, Institut Teknologi Del", date: "August 28, 2026", image: "images/Hackathon_VIII_2026.png", link: "images/Hackathon_VIII_2026.pdf", description: "Certificate of Appreciation for active participation with team CodeCrafters. The challenge was to build an AI tourism assistant for Lake Toba." }
   ],
 
   // ---------------- CONTACT ----------------
   contact: {
-    quote: "Tulis kutipan favorit Anda",
-    quoteAuthor: "Bona Maruli Panjaitan",
-    intro: "Feel free to reach out through any of these platforms. I'm always open to discussing new projects, creative ideas, or opportunities."
+    quote: "",                               // kutipan favorit. Kosong = tidak ditampilkan
+    quoteAuthor: "",
+    intro: "I'm open to internships, project collaborations, and new ideas. Reach me on any of these platforms."
   },
 
   // ---------------- MENU (urutan & nama bisa diubah, hapus baris untuk menyembunyikan menu) ----------------
@@ -667,7 +732,9 @@ const CONFIG = {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const ic = (cls, extra = "") => cls ? `<i class="${esc(cls)}"${extra}></i>` : "";
   const ext = url => /^https?:/i.test(url) ? ` target="_blank" rel="noopener"` : "";
-  const img = (src, alt) => src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">` : `<div class="ph"><i class="fa-regular fa-image"></i>Tambahkan foto</div>`;
+  const img = (src, alt) => src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">` : `<div class="ph"><i class="fa-regular fa-image"></i>No image</div>`;
+  const cover = p => `<div class="cover">${ic(p.icon || "fa-solid fa-code")}</div>`;
+  const plural = (n, w) => n === 1 ? w : w + "s";
   const initialsOf = s => String(s).split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
   let anim = 0; const A = (type = "up") => ` data-anim="${type}" style="--i:${anim++}"`;
 
@@ -687,8 +754,8 @@ const CONFIG = {
     if (!list || !list.length) return "";
     const shown = list.length > max ? list.slice(0, max) : list, extra = list.length - shown.length;
     return `<div class="gallery ${cls}">${shown.map((src, i) =>
-      `<button type="button" data-gal="${key}" data-idx="${i}" style="--g:${i}" aria-label="Buka foto ${i + 1}">${img(src, "Dokumentasi " + (i + 1))}<span class="zi">${ic("fa-solid fa-expand")}Lihat</span></button>`).join("")}${
-      extra > 0 ? `<button type="button" class="more-tile" data-gal="${key}" data-idx="${max}" style="--g:${max}" aria-label="Lihat ${extra} foto lainnya"><span><b>+${extra}</b><small>foto lainnya</small></span></button>` : ""}</div>`;
+      `<button type="button" data-gal="${key}" data-idx="${i}" style="--g:${i}" aria-label="Open photo ${i + 1}">${img(src, "Photo " + (i + 1))}<span class="zi">${ic("fa-solid fa-expand")}View</span></button>`).join("")}${
+      extra > 0 ? `<button type="button" class="more-tile" data-gal="${key}" data-idx="${max}" style="--g:${max}" aria-label="View ${extra} more photos"><span><b>+${extra}</b><small>more photos</small></span></button>` : ""}</div>`;
   };
   const galleries = {};
 
@@ -715,9 +782,9 @@ const CONFIG = {
             ${P.cvLink ? `<a class="btn" href="${esc(P.cvLink)}"${ext(P.cvLink)}>${ic("fa-solid fa-download")} Download CV</a>` : ""}
           </div>
           <div class="stats"${A()}>
-            <div><b data-count="${C.portfolio.length}">${C.portfolio.length}</b><span>Projects</span></div>
-            <div><b data-count="${C.experience.length}">${C.experience.length}</b><span>Experiences</span></div>
-            <div><b data-count="${C.achievements.length}">${C.achievements.length}</b><span>Certificates</span></div>
+            <div><b data-count="${C.portfolio.length}">${C.portfolio.length}</b><span>${plural(C.portfolio.length, "Project")}</span></div>
+            <div><b data-count="${C.focus.length}">${C.focus.length}</b><span>${plural(C.focus.length, "Focus Area")}</span></div>
+            <div><b data-count="${C.achievements.length}">${C.achievements.length}</b><span>${plural(C.achievements.length, "Certificate")}</span></div>
           </div>
         </div>
         <div class="photo-frame"${A("zoom")}>
@@ -747,7 +814,17 @@ const CONFIG = {
             <div class="soc">${socialBtns}</div>
           </div>
         </div>
-      </div>`;
+      </div>
+
+      <div class="focus-title">${title("What I Do")}</div>
+      <div class="focus">${C.focus.map(f => `
+        <button type="button" class="card glow focus-card" data-focus="${esc(f.id)}"${A()}>
+          <span class="focus-ic">${ic(f.icon)}</span>
+          <h3>${esc(f.title)}</h3>
+          <p>${esc(f.description)}</p>
+          <span class="tags">${f.skills.map(s => `<span class="tag">${esc(s)}</span>`).join("")}</span>
+          <span class="go">View projects ${ic("fa-solid fa-arrow-right")}</span>
+        </button>`).join("")}</div>`;
     },
 
     education(){
@@ -758,9 +835,9 @@ const CONFIG = {
         galleries["edu" + k] = { photos: gal, title: e.degree, sub: e.school };
         galleries["educ" + k] = { photos: cover, title: e.degree, sub: e.school };
         const coverHTML = cover.length
-          ? `<div class="edu-cover" role="button" tabindex="0" data-gal="educ${k}" data-idx="0" data-n="${cover.length}" aria-label="Perbesar foto ${esc(e.school)}">
+          ? `<div class="edu-cover" role="button" tabindex="0" data-gal="educ${k}" data-idx="0" data-n="${cover.length}" aria-label="Enlarge photo of ${esc(e.school)}">
               ${cover.map((src, i) => `<div class="slide${i ? "" : " on"}"><img src="${esc(src)}" alt="${esc(e.school)} ${i + 1}"></div>`).join("")}
-              <span class="zoom-hint">${ic("fa-solid fa-expand")} Perbesar</span>
+              <span class="zoom-hint">${ic("fa-solid fa-expand")} Enlarge</span>
               ${cover.length > 1 ? `<div class="dots">${cover.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}
             </div>`
           : `<div class="edu-cover empty"><div class="ph">${ic("fa-regular fa-image")}Foto utama — isi <code>image</code> di CONFIG</div></div>`;
@@ -795,7 +872,7 @@ const CONFIG = {
         `<div class="chips"${A()} role="group" aria-label="Filter skills">${cats.map((c, i) => `<button type="button" class="chip${i ? "" : " on"}" data-skill-filter="${esc(c)}">${esc(c)}</button>`).join("")}</div>
          <div class="skills">${C.skills.map(s => `
           <div class="card glow skill" data-cat="${esc(s.category)}"${A("pop")}>
-            ${s.icon ? `<span class="si">${ic(s.icon)}</span>` : `<span class="si txt">${esc(initialsOf(s.name))}</span>`}
+            ${s.icon ? `<span class="si">${ic(s.icon)}</span>` : `<span class="si txt">${esc(s.short || initialsOf(s.name))}</span>`}
             <b>${esc(s.name)}</b>
             ${s.level ? `<span class="lvl" title="${s.level}%"><i data-w="${Math.max(0, Math.min(100, s.level))}"></i></span>` : ""}
           </div>`).join("")}</div>`;
@@ -824,19 +901,21 @@ const CONFIG = {
 
     portfolio(){
       anim = 0;
-      return title(label("portfolio")) + `<div class="projects">${C.portfolio.map((p, k) => {
+      return title(label("portfolio")) +
+        `<div class="chips"${A()} role="group" aria-label="Filter projects">${[{ id: "all", title: "All" }, ...C.focus].map((f, i) => `<button type="button" class="chip${i ? "" : " on"}" data-role-filter="${esc(f.id)}">${esc(f.title)}</button>`).join("")}</div>` +
+        `<div class="projects">${C.portfolio.map((p, k) => {
         const shown = p.tags.slice(0, 4), rest = p.tags.length - shown.length;
         const photos = [p.image, ...(p.gallery || [])].filter(Boolean);
         galleries["proj" + k] = { photos, title: p.title, sub: "Portfolio" };
         const multi = photos.length > 1;
         return `
-        <article class="card glow proj"${A("zoom")}>
+        <article class="card glow proj" data-roles="${esc((p.roles || []).join(" "))}"${A("zoom")}>
           <div class="thumb" data-key="proj${k}" data-idx="0" data-n="${photos.length}">
-            ${multi ? `<div class="ptrack">${photos.map((src, i) => `<div class="pslide">${img(src, p.title + " " + (i + 1))}</div>`).join("")}</div>` : img(p.image, p.title)}
+            ${multi ? `<div class="ptrack">${photos.map((src, i) => `<div class="pslide">${img(src, p.title + " " + (i + 1))}</div>`).join("")}</div>` : photos.length ? img(photos[0], p.title) : cover(p)}
             <div class="over"><button class="btn primary sm" type="button" data-proj="${k}">${ic("fa-solid fa-eye")} View Details</button></div>
             ${multi ? `
-              <button class="pnav pprev" type="button" data-pnav="-1" aria-label="Foto sebelumnya">${ic("fa-solid fa-chevron-left")}</button>
-              <button class="pnav pnext" type="button" data-pnav="1" aria-label="Foto berikutnya">${ic("fa-solid fa-chevron-right")}</button>
+              <button class="pnav pprev" type="button" data-pnav="-1" aria-label="Previous photo">${ic("fa-solid fa-chevron-left")}</button>
+              <button class="pnav pnext" type="button" data-pnav="1" aria-label="Next photo">${ic("fa-solid fa-chevron-right")}</button>
               <span class="pcount">${ic("fa-regular fa-images")}<span class="pc">1</span>/${photos.length}</span>
               <div class="pdots">${photos.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}
           </div>
@@ -872,22 +951,21 @@ const CONFIG = {
       anim = 0;
       const Q = C.contact;
       return `
-      <div class="quote"${A("zoom")}>
+      ${Q.quote ? `<div class="quote"${A("zoom")}>
         <span class="qm">${ic("fa-solid fa-quote-left")}</span>
         <blockquote>${esc(Q.quote)}</blockquote>
-        <cite>- ${esc(Q.quoteAuthor)}</cite>
-      </div>
+        ${Q.quoteAuthor ? `<cite>- ${esc(Q.quoteAuthor)}</cite>` : ""}
+      </div>` : ""}
       <div class="lets"${A()}><h2>Let's <span>Connect!</span></h2><p>${esc(Q.intro)}</p></div>
       <div class="platforms">${C.socials.map(s => `
         <div class="card glow plat"${A()}>
           <div class="plat-top"><span class="plat-ic" style="--c:${esc(s.color || "#0a66c2")}">${ic(s.icon)}</span><div><b>${esc(s.name)}</b><small>${esc(s.desc)}</small></div></div>
           <span class="handle">${esc(s.handle)}</span>
           <div class="acts">
-            ${s.url ? `<a class="btn sm primary" href="${esc(s.url)}"${ext(s.url)}>${ic("fa-solid fa-arrow-up-right-from-square")} Visit</a>` : `<span class="btn sm" style="opacity:.5;cursor:default">Belum diisi</span>`}
+            ${s.url ? `<a class="btn sm primary" href="${esc(s.url)}"${ext(s.url)}>${ic("fa-solid fa-arrow-up-right-from-square")} Visit</a>` : `<span class="btn sm" style="opacity:.5;cursor:default">Not available</span>`}
             <button class="btn sm" type="button" data-copy="${esc(s.handle)}">${ic("fa-regular fa-copy")} Copy</button>
           </div>
-        </div>`).join("")}</div>
-      </div>`;
+        </div>`).join("")}</div>`;
     }
   };
 
@@ -972,10 +1050,18 @@ const CONFIG = {
     sw = null;
   });
 
+  /* ---------- Portfolio filter per role ---------- */
+  function filterProjects(v){
+    $$("[data-role-filter]").forEach(c => { const on = c.dataset.roleFilter === v; c.classList.toggle("on", on); c.setAttribute("aria-pressed", on); });
+    $$(".proj").forEach(p => p.classList.toggle("hide", v !== "all" && !p.dataset.roles.split(" ").includes(v)));
+  }
+
   /* ---------- Global click handling ---------- */
   document.addEventListener("click", e => {
     const go = e.target.closest("[data-go]"); if (go) { show(go.dataset.go); return; }
     if (e.target.closest("#brand")) { show(C.menu[0].id); return; }
+    const fc = e.target.closest("[data-focus]"); if (fc) { filterProjects(fc.dataset.focus); show("portfolio"); return; }
+    const rf = e.target.closest("[data-role-filter]"); if (rf) { filterProjects(rf.dataset.roleFilter); return; }
     const f = e.target.closest("[data-skill-filter]");
     if (f) {
       $$("[data-skill-filter]").forEach(c => c.classList.toggle("on", c === f));
@@ -990,7 +1076,9 @@ const CONFIG = {
     const pn = e.target.closest("[data-pnav]"); if (pn) { slideCard(pn.closest(".thumb"), +pn.dataset.pnav); return; }
     if (e.target.closest(".proj .over") && !e.target.closest("button")) {
       if (swiped) { swiped = false; return; }
-      const th = e.target.closest(".thumb"); openLightbox(th.dataset.key, +th.dataset.idx || 0, th); return;
+      const th = e.target.closest(".thumb");
+      if (!+th.dataset.n) { $("[data-proj]", th).click(); return; }
+      openLightbox(th.dataset.key, +th.dataset.idx || 0, th); return;
     }
     const g = e.target.closest("[data-gal]"); if (g) { openLightbox(g.dataset.gal, +g.dataset.idx, g); return; }
     const pj = e.target.closest("[data-proj]"); if (pj) { openProject(+pj.dataset.proj); return; }
@@ -1030,8 +1118,8 @@ const CONFIG = {
   function copy(text, btn){
     const old = btn.innerHTML;
     const done = msg => { btn.innerHTML = msg; setTimeout(() => btn.innerHTML = old, 1500); };
-    try { navigator.clipboard.writeText(text).then(() => done(`${ic("fa-solid fa-check")} Copied`), () => done("Copy gagal")); }
-    catch (e) { done("Copy gagal"); }
+    try { navigator.clipboard.writeText(text).then(() => done(`${ic("fa-solid fa-check")} Copied`), () => done("Copy failed")); }
+    catch (e) { done("Copy failed"); }
   }
 
   /* ---------- Modals ---------- */
@@ -1062,7 +1150,7 @@ const CONFIG = {
     const p = C.portfolio[k];
     const photos = [p.image, ...(p.gallery || [])].filter(Boolean);
     galleries["proj" + k] = { photos, title: p.title, sub: "Portfolio" };
-    openModal(`<div class="modal-box">${X}<div class="m-img" data-gal="proj${k}" data-idx="0" style="cursor:zoom-in">${img(p.image, p.title)}</div><div class="m-body">
+    openModal(`<div class="modal-box">${X}${photos.length ? `<div class="m-img" data-gal="proj${k}" data-idx="0" style="cursor:zoom-in">${img(photos[0], p.title)}</div>` : `<div class="m-img">${cover(p)}</div>`}<div class="m-body">
       <h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>
       <ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
       ${photos.length > 1 ? `<h4 class="gal-title">${ic("fa-regular fa-images")} Gallery</h4>${galleryHTML(photos, "proj" + k, 4, "sm")}` : ""}
@@ -1077,12 +1165,12 @@ const CONFIG = {
       <h3>${esc(c.title)}</h3>
       <div class="meta"><span>${ic("fa-solid fa-building-columns")}${esc(c.issuer)}</span><span>${ic("fa-regular fa-calendar")}${esc(c.date)}</span></div>
       ${c.description ? `<p>${esc(c.description)}</p>` : ""}
-      ${c.link ? `<a class="btn primary" style="justify-self:start" href="${esc(c.link)}"${ext(c.link)}>${ic("fa-solid fa-certificate")} Lihat Kredensial</a>` : ""}
+      ${c.link ? `<a class="btn primary" style="justify-self:start" href="${esc(c.link)}"${ext(c.link)}>${ic("fa-solid fa-certificate")} View Credential</a>` : ""}
       </div></div>`);
   }
   /* ---------- Full-screen photo viewer ---------- */
   let LB = null;
-  const slideInner = (src, alt) => src ? `<img src="${esc(src)}" alt="${esc(alt)}">` : `<div class="ph">${ic("fa-regular fa-image")}Tambahkan foto di CONFIG</div>`;
+  const slideInner = (src, alt) => src ? `<img src="${esc(src)}" alt="${esc(alt)}">` : `<div class="ph">${ic("fa-regular fa-image")}No image</div>`;
   function flip(view, from, reverse){
     if (reduce || !from || !document.body.contains(from) || !view.animate) return;
     const a = from.getBoundingClientRect(), b = view.getBoundingClientRect();
@@ -1099,17 +1187,17 @@ const CONFIG = {
     LB = { g, idx: 0, fromEl, focus: document.activeElement };
     const el = document.createElement("div");
     el.className = "lbx"; el.id = "lbx";
-    el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Galeri foto");
+    el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Photo gallery");
     el.innerHTML = `
       <div class="lbx-top"><div><b>${esc(g.title)}</b><span>${esc(g.sub)}</span></div>
-        <button class="lbx-btn lbx-x" type="button" aria-label="Tutup">${ic("fa-solid fa-xmark")}</button></div>
+        <button class="lbx-btn lbx-x" type="button" aria-label="Close">${ic("fa-solid fa-xmark")}</button></div>
       <div class="lbx-stage">
-        ${multi ? `<button class="lbx-btn lbx-nav lbx-prev" type="button" aria-label="Foto sebelumnya">${ic("fa-solid fa-chevron-left")}</button>` : ""}
+        ${multi ? `<button class="lbx-btn lbx-nav lbx-prev" type="button" aria-label="Previous photo">${ic("fa-solid fa-chevron-left")}</button>` : ""}
         <div class="lbx-view"></div>
-        ${multi ? `<button class="lbx-btn lbx-nav lbx-next" type="button" aria-label="Foto berikutnya">${ic("fa-solid fa-chevron-right")}</button>` : ""}
+        ${multi ? `<button class="lbx-btn lbx-nav lbx-next" type="button" aria-label="Next photo">${ic("fa-solid fa-chevron-right")}</button>` : ""}
       </div>
       <div class="lbx-count" aria-live="polite"></div>
-      ${multi ? `<div class="lbx-thumbs">${g.photos.map((src, i) => `<button type="button" data-lbx-go="${i}" aria-label="Foto ${i + 1}">${slideInner(src, "")}</button>`).join("")}</div>` : ""}`;
+      ${multi ? `<div class="lbx-thumbs">${g.photos.map((src, i) => `<button type="button" data-lbx-go="${i}" aria-label="Photo ${i + 1}">${slideInner(src, "")}</button>`).join("")}</div>` : ""}`;
     document.body.appendChild(el);
     document.body.style.overflow = "hidden";
     setSlide(Math.min(Math.max(idx, 0), n - 1), 0);
@@ -1140,7 +1228,7 @@ const CONFIG = {
     const old = view.querySelector(".lbx-slide:not(.leaving)");
     const fig = document.createElement("figure");
     fig.className = "lbx-slide" + (dir && !reduce ? (dir > 0 ? " in-next" : " in-prev") : "");
-    fig.innerHTML = slideInner(list[i], `${LB.g.title} — foto ${i + 1}`);
+    fig.innerHTML = slideInner(list[i], `${LB.g.title} — photo ${i + 1}`);
     view.appendChild(fig);
     if (old) {
       if (dir && !reduce) {
@@ -1192,7 +1280,7 @@ const CONFIG = {
     t.dataset.failed = "1";
     const d = document.createElement("div");
     d.className = "ph missing";
-    d.innerHTML = `${ic("fa-solid fa-triangle-exclamation")}<span>Foto tidak ditemukan</span><code>${esc(t.getAttribute("src"))}</code>`;
+    d.innerHTML = `${ic("fa-solid fa-triangle-exclamation")}<span>Photo not found</span><code>${esc(t.getAttribute("src"))}</code>`;
     t.replaceWith(d);
   }, true);
 
