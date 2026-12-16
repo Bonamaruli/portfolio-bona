@@ -238,13 +238,16 @@ main{padding-top:calc(env(safe-area-inset-top,0px) + var(--nav-h) + 40px);paddin
 .badge i{width:6px;height:6px;border-radius:50%;background:var(--ok);animation:pulse 1.8s infinite}
 
 /* Main photo (auto slideshow, click to enlarge) */
-.edu-cover{position:relative;aspect-ratio:16/8;max-width:100%;overflow:hidden;background:var(--bg-2);border-block:1px solid var(--line);cursor:zoom-in}
+.edu-cover{position:relative;aspect-ratio:16/9;max-width:100%;overflow:hidden;background:var(--bg-2);border-block:1px solid var(--line);cursor:zoom-in}
 .edu-cover.empty{cursor:default}
 .edu-cover .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
 .edu-cover .slide.on{opacity:1}
-.edu-cover .slide img{width:100%;height:100%;object-fit:cover;display:block}
+.edu-cover .slide{overflow:hidden}
+.edu-cover .slide::before{content:"";position:absolute;inset:-40px;background:var(--bg) center/cover no-repeat;filter:blur(26px) brightness(.5)}
+.edu-cover .slide img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+@media (max-width:600px){.edu-cover{aspect-ratio:4/3}}
 .edu-cover .slide.on img{animation:kenburns 6.5s ease-out both}
-@keyframes kenburns{from{transform:scale(1.14) translate(1.5%,1%)}to{transform:scale(1.02)}}
+@keyframes kenburns{from{transform:scale(1.05)}to{transform:scale(1)}}
 .edu-cover::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgb(6 23 58 / .7))}
 .edu-cover > .ph{position:absolute;inset:0}
 .edu-cover .zoom-hint{position:absolute;top:14px;right:14px;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:.75rem;font-weight:600;
@@ -655,14 +658,14 @@ const CONFIG = {
       ]
     },
     {
-      role: "Team Member, Final Project ",
+      role: "Team Member, Final Project",
       company: "Institut Teknologi Del",
       period: "2026 – Present",
-      description: "CyberGuard AI is our team's final project: a cybersecurity education platform built with Next.js that teaches users about online threats and helps them check suspicious links and voices.",
+      description: "CyberGuard AI is our team's final project: a cybersecurity education platform built with Next.js that teaches users about online threats and helps them check suspicious links and voice recordings.",
       points: [
-        "Worked on the URL verification feature, which combines tools and rules (no machine learning model) and describes a link without passing judgment.",
-        "Created AI-generated (voice-cloned) versions of recorded speech with several cloning engines, to build the dataset for the AI voice detection model.",
-        "Tested all website features and measured the chatbot's response speed for the final report."
+        "Built the website interface in Next.js, including the learning pages, the chatbot, and the link verification page.",
+        "Added audio analysis: users upload a recording and the system converts the speech into text.",
+        "Detected whether the content of the recording is a scam, and showed the result with the type of fraud, the suspicious sentences, and what the user should do."
       ],
       logo: "images/Experience/TugasAkhir/logo-CyberGuard-AI.png",                              // logo (bulat di kiri). Kosong = ikon tas kerja
       gallery: [                             // foto di folder images/Experience/TugasAkhir/
@@ -700,7 +703,7 @@ const CONFIG = {
     {
       title: "CyberGuard AI",
       icon: "fa-solid fa-shield-halved",
-      description: "A cybersecurity education platform built as a team final project, with themed learning pages, rule-based URL verification, and AI voice detection.",
+      description: "A cybersecurity education platform built as a team final project, with themed learning pages, a chatbot, rule-based URL verification, and voice analysis that detects AI-generated voices and scam content.",
       tags: ["Next.js", "React", "TypeScript", "Python"],
       image: "images/Portfolio/CyberGuard/home.png",
       gallery: [
@@ -931,7 +934,7 @@ const CONFIG = {
         galleries["educ" + k] = { photos: cover, title: e.degree, sub: e.school };
         const coverHTML = cover.length
           ? `<div class="edu-cover" role="button" tabindex="0" data-gal="educ${k}" data-idx="0" data-n="${cover.length}" aria-label="Enlarge photo of ${esc(e.school)}">
-              ${cover.map((src, i) => `<div class="slide${i ? "" : " on"}"><img src="${esc(src)}" alt="${esc(e.school)} ${i + 1}"></div>`).join("")}
+              ${cover.map((src, i) => `<div class="slide${i ? "" : " on"}" style="--bg:url(${esc(encodeURI(src))})"><img src="${esc(src)}" alt="${esc(e.school)} ${i + 1}"></div>`).join("")}
               <span class="zoom-hint">${ic("fa-solid fa-expand")} Enlarge</span>
               ${cover.length > 1 ? `<div class="dots">${cover.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}
             </div>`
