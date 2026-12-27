@@ -803,6 +803,52 @@ const CONFIG = {
       image: "images/DEVOPS/btech-linux-system-administration.png",
       link: "",
       description: "Certificate of Achievement. Certificate number: C01001-00000-50828."
+    },
+    ,
+    {
+      category: "Huawei",
+      title: "HCIA-Datacom V1.0 Course (Indonesian)",
+      issuer: "Huawei",
+      date: "",
+      image: "images/Huawei/HCIA-Datacom V1.0 Course (Indonesian).png",
+      link: "",
+      description: "Certificate for the Huawei HCIA-Datacom V1.0 course."
+    },
+    {
+      category: "Huawei",
+      title: "HCIA-Security V4.0 Course",
+      issuer: "Huawei",
+      date: "",
+      image: "images/Huawei/HCIA-Security V4.0 Course.png",
+      link: "",
+      description: "Certificate for the Huawei HCIA-Security V4.0 course."
+    },
+    {
+      category: "Huawei",
+      title: "HCIA-Storage V5.0 Course",
+      issuer: "Huawei",
+      date: "",
+      image: "images/Huawei/HCIA-Storage V5.0 Course.png",
+      link: "",
+      description: "Certificate for the Huawei HCIA-Storage V5.0 course."
+    },
+    {
+      category: "DevOps",
+      title: "AWS Academy Graduate - Cloud Foundations",
+      issuer: "AWS Academy",
+      date: "",
+      image: "images/DEVOPS/AWS_Academy_Graduate___Cloud_Foundations___Training_Badge_Badge20261222-21-xjbrz8.pdf",
+      link: "images/DEVOPS/AWS_Academy_Graduate___Cloud_Foundations___Training_Badge_Badge20261222-21-xjbrz8.pdf",
+      description: "AWS Academy Cloud Foundations training badge."
+    },
+    {
+      category: "AI",
+      title: "AWS Academy Certificate",
+      issuer: "AWS Academy",
+      date: "",
+      image: "images/AI/AWSAcademy12NEW20261227-21-78ssts.pdf",
+      link: "images/AI/AWSAcademy12NEW20261227-21-78ssts.pdf",
+      description: "Certificate from AWS Academy."
     }
   ],
 
@@ -1456,6 +1502,34 @@ const CONFIG = {
   addEventListener("load", () => { try { scrollTo({ top: 0, behavior: "instant" }); } catch (e) { scrollTo(0, 0); } });
   // Font Awesome swaps icons after load; re-measure the indicator then
   setTimeout(moveIndicator, 400); setTimeout(moveIndicator, 1200);
+})();
+</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function(){
+  const blank = "data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
+  if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+  CONFIG.achievements.forEach(async (c, k) => {
+    if (!/\.pdf$/i.test(c.image || "")) return;
+    const path = c.image;
+    const el = document.querySelector(`[data-cert="${k}"] img`);
+    if (el) el.src = blank;
+    try {
+      const pdf = await pdfjsLib.getDocument({ url: path, isEvalSupported: false }).promise;
+      const page = await pdf.getPage(1);
+      const viewport = page.getViewport({ scale: 1.5 });
+      const canvas = document.createElement("canvas");
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+      c.image = canvas.toDataURL("image/png");
+      if (el) el.src = c.image;
+    } catch (e) {
+      if (el) el.src = path; // memunculkan kotak "Photo not found"
+    }
+  });
 })();
 </script>
 </body>
